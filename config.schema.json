@@ -1,0 +1,510 @@
+{
+  "title": {
+    "zh-CN": "简单地图配置",
+    "zh-TW": "簡單地圖設定",
+    "en": "SimpleMap Configuration"
+  },
+  "description": {
+    "zh-CN": "配置 HUD 小地图、原版 M 键大地图增强、实体雷达与路径点；局内也可在 M 键地图右侧「地图配置」页实时微调",
+    "zh-TW": "設定 HUD 小地圖、原版 M 鍵大地圖增強、實體雷達與路徑點；局內也可於 M 鍵地圖右側「地圖設定」頁即時微調",
+    "en": "Configure HUD minimap, vanilla M-key map enhancements, entity radar, and waypoints"
+  },
+  "sections": [
+    {
+      "id": "minimap_layout",
+      "title": {
+        "zh-CN": "小地图外观与位置",
+        "zh-TW": "小地圖外觀與位置",
+        "en": "Minimap Appearance & Position"
+      }
+    },
+    {
+      "id": "minimap_overlay",
+      "title": {
+        "zh-CN": "小地图信息叠加",
+        "zh-TW": "小地圖資訊疊加",
+        "en": "Minimap Overlays & Shortcuts"
+      }
+    },
+    {
+      "id": "depth_border",
+      "title": {
+        "zh-CN": "边界网格与纵深（洞穴/室内）地图",
+        "zh-TW": "邊界網格與縱深（洞穴/室內）地圖",
+        "en": "Out-of-Bounds Grid & Depth (Cave/Indoor) Map"
+      }
+    },
+    {
+      "id": "worldmap",
+      "title": {
+        "zh-CN": "原版大地图 (M) 优化",
+        "zh-TW": "原版大地圖 (M) 最佳化",
+        "en": "Vanilla World Map (M) Enhancements"
+      }
+    },
+    {
+      "id": "radar_waypoints",
+      "title": {
+        "zh-CN": "实体雷达与路径点",
+        "zh-TW": "實體雷達與路徑點",
+        "en": "Entity Radar & Waypoints"
+      }
+    }
+  ],
+  "fields": {
+    "MinimapEnabled": {
+      "section": "minimap_layout",
+      "label": {
+        "zh-CN": "启用 HUD 小地图",
+        "en": "Enable HUD Minimap"
+      },
+      "description": {
+        "zh-CN": "在局内正常游玩时显示角落小地图，打开大地图/暂停/开镜时自动隐藏",
+        "en": "Show corner minimap during gameplay; auto-hides on menus, dashboard, or scopes"
+      }
+    },
+    "MinimapShape": {
+      "section": "minimap_layout",
+      "label": {
+        "zh-CN": "小地图形状",
+        "en": "Minimap Shape"
+      },
+      "description": {
+        "zh-CN": "圆形或方形遮罩（左键下一档，右键上一档）",
+        "en": "Circular or square minimap mask (LMB next, RMB prev)"
+      },
+      "widget": "cycle",
+      "options": [
+        {
+          "value": "Circle",
+          "label": { "zh-CN": "圆形 (Circle)", "en": "Circle" }
+        },
+        {
+          "value": "Square",
+          "label": { "zh-CN": "方形 (Square)", "en": "Square" }
+        }
+      ]
+    },
+    "MinimapCorner": {
+      "section": "minimap_layout",
+      "label": {
+        "zh-CN": "屏幕锚点位置",
+        "en": "Screen Anchor Corner"
+      },
+      "description": {
+        "zh-CN": "小地图停靠在屏幕的 6 个预设位置之一",
+        "en": "Anchor the minimap to one of 6 screen positions"
+      },
+      "widget": "cycle",
+      "options": [
+        { "value": "TopRight", "label": { "zh-CN": "右上角", "en": "Top Right" } },
+        { "value": "TopLeft", "label": { "zh-CN": "左上角", "en": "Top Left" } },
+        { "value": "TopCenter", "label": { "zh-CN": "顶部居中", "en": "Top Center" } },
+        { "value": "BottomRight", "label": { "zh-CN": "右下角", "en": "Bottom Right" } },
+        { "value": "BottomLeft", "label": { "zh-CN": "左下角", "en": "Bottom Left" } },
+        { "value": "BottomCenter", "label": { "zh-CN": "底部居中", "en": "Bottom Center" } }
+      ]
+    },
+    "MinimapSize": {
+      "section": "minimap_layout",
+      "label": {
+        "zh-CN": "小地图尺寸 (px)",
+        "en": "Minimap Size (px)"
+      },
+      "description": {
+        "zh-CN": "小地图显示框边长像素值，默认 176",
+        "en": "Minimap frame width/height in pixels (default 176)"
+      },
+      "min": 64,
+      "max": 640
+    },
+    "MinimapPlayerArrowSize": {
+      "section": "minimap_layout",
+      "label": {
+        "zh-CN": "小地图人物箭头大小 (px)",
+        "en": "Player Arrow Size (px)"
+      },
+      "description": {
+        "zh-CN": "小地图中心玩家方向箭头的像素尺寸，默认 24",
+        "en": "Size of the player direction arrow in the minimap center (default 24)"
+      },
+      "min": 12,
+      "max": 44
+    },
+    "MinimapMargin": {
+      "section": "minimap_layout",
+      "label": {
+        "zh-CN": "屏幕边距 (px)",
+        "en": "Screen Margin (px)"
+      },
+      "description": {
+        "zh-CN": "小地图距离屏幕边缘的留白像素，默认 14",
+        "en": "Padding between minimap and screen edge (default 14)"
+      },
+      "min": 0,
+      "max": 64
+    },
+    "MinimapZoom": {
+      "section": "minimap_layout",
+      "label": {
+        "zh-CN": "小地图缩放倍率",
+        "en": "Minimap Zoom"
+      },
+      "description": {
+        "zh-CN": "数值越大视野越精细，默认 2.5",
+        "en": "Higher zoom shows a closer area around the player (default 2.5)"
+      },
+      "min": 0.5,
+      "max": 12.0
+    },
+    "MinimapRotateWithPlayer": {
+      "section": "minimap_layout",
+      "label": {
+        "zh-CN": "随玩家视角旋转",
+        "en": "Rotate With Player"
+      },
+      "description": {
+        "zh-CN": "开启后上方始终为当前朝向；关闭则锁定正北朝上",
+        "en": "Rotate map so forward is up; disable for north-up fixed orientation"
+      }
+    },
+    "MinimapUseSatellite": {
+      "section": "minimap_layout",
+      "label": {
+        "zh-CN": "优先使用卫星底图",
+        "en": "Use Satellite Map"
+      },
+      "description": {
+        "zh-CN": "开启使用卫星图 (Map.png)，关闭使用海图 (Chart.png)",
+        "en": "Use Satellite (Map.png) when enabled, or Chart (Chart.png) when disabled"
+      }
+    },
+    "MinimapOpacity": {
+      "section": "minimap_layout",
+      "label": {
+        "zh-CN": "小地图不透明度",
+        "en": "Minimap Opacity"
+      },
+      "description": {
+        "zh-CN": "0.2 为半透明，1.0 为完全不透明，默认 0.92",
+        "en": "Opacity from 0.2 (translucent) to 1.0 (opaque), default 0.92"
+      },
+      "min": 0.2,
+      "max": 1.0
+    },
+    "ShowCardinals": {
+      "section": "minimap_overlay",
+      "label": {
+        "zh-CN": "显示 N/E/S/W 方位标",
+        "en": "Show N/E/S/W Cardinals"
+      },
+      "description": {
+        "zh-CN": "在小地图边缘显示东南西北方向字母",
+        "en": "Display N/E/S/W direction indicators on the minimap rim"
+      }
+    },
+    "ShowCoordinates": {
+      "section": "minimap_overlay",
+      "label": {
+        "zh-CN": "显示实时坐标 (X/Z/Y)",
+        "en": "Show Live Coordinates"
+      },
+      "description": {
+        "zh-CN": "在小地图下方显示当前世界坐标",
+        "en": "Show current player world coordinates beneath the minimap"
+      }
+    },
+    "ShowLocationName": {
+      "section": "minimap_overlay",
+      "label": {
+        "zh-CN": "显示最近地名",
+        "en": "Show Nearest Location Name"
+      },
+      "description": {
+        "zh-CN": "显示距离玩家最近的地图标注地点名称",
+        "en": "Display the closest named map location"
+      }
+    },
+    "ShowWaypointEdgeIndicators": {
+      "section": "minimap_overlay",
+      "label": {
+        "zh-CN": "小地图边缘路径点方向",
+        "en": "Waypoint Edge Indicators"
+      },
+      "description": {
+        "zh-CN": "超出小地图视野的路径点与死亡点会贴边提示方向",
+        "en": "Clamp off-range waypoints and death marker to the minimap rim"
+      }
+    },
+    "ShowOutOfBoundsGrid": {
+      "section": "depth_border",
+      "label": {
+        "zh-CN": "边界外战术网格与红线边框",
+        "en": "Out-of-Bounds Tactical Grid & Border"
+      },
+      "description": {
+        "zh-CN": "到达地图边缘外时用深色战术网格和真实地图红线边界替代底图拉伸",
+        "en": "Replace clamped texture stretching outside map bounds with a dark tactical grid and crisp map border"
+      }
+    },
+    "DepthMapMode": {
+      "section": "depth_border",
+      "label": {
+        "zh-CN": "纵深地图（洞穴/室内）触发模式",
+        "en": "Depth (Cave/Indoor) Map Mode"
+      },
+      "description": {
+        "zh-CN": "自动：进入洞穴/地下/室内自动切换；常开：随时启用便于实测对比；关闭：始终使用静态底图",
+        "en": "Auto: switch underground/indoors; Always: always active for testing; Off: static map only"
+      },
+      "widget": "cycle",
+      "options": [
+        { "value": "Auto", "label": { "zh-CN": "自动 (洞穴/室内)", "en": "Auto (Cave/Indoor)" } },
+        { "value": "Always", "label": { "zh-CN": "常开 (随时实测)", "en": "Always On" } },
+        { "value": "Off", "label": { "zh-CN": "关闭 (仅静态底图)", "en": "Off" } }
+      ]
+    },
+    "DepthMapEngine": {
+      "section": "depth_border",
+      "label": {
+        "zh-CN": "纵深绘制引擎（双方案对比）",
+        "en": "Depth Map Engine"
+      },
+      "description": {
+        "zh-CN": "切片相机：正交Y轴切片真实俯视图（画质高，限频渲染）；声呐扫描：CPU分帧射线高度等高图（极低GPU开销）",
+        "en": "Camera: throttled orthographic Y-slice view; Sonar: time-sliced CPU raycast height/contour map"
+      },
+      "widget": "cycle",
+      "options": [
+        { "value": "Camera", "label": { "zh-CN": "切片相机 (Orthographic)", "en": "Slice Camera" } },
+        { "value": "Sonar", "label": { "zh-CN": "声呐扫描 (CPU Raycast)", "en": "Sonar Raycast" } }
+      ]
+    },
+    "DepthRangeMeters": {
+      "section": "depth_border",
+      "label": {
+        "zh-CN": "纵深地图绘制半径 (米)",
+        "en": "Depth Map Draw Radius (m)"
+      },
+      "description": {
+        "zh-CN": "控制大小地图纵深模式的绘制覆盖半径（30~400米，默认 120 米即 240×240 米范围）",
+        "en": "Coverage radius in meters for both minimap and world-map depth views (30-400m, default 120m)"
+      },
+      "min": 30,
+      "max": 400
+    },
+    "DepthCameraFps": {
+      "section": "depth_border",
+      "label": {
+        "zh-CN": "切片相机刷新率 (Hz)",
+        "en": "Slice Camera Refresh Rate (Hz)"
+      },
+      "description": {
+        "zh-CN": "仅切片相机生效；静止自动降至4Hz，采样间隔内400fps平滑UV平移，默认 12",
+        "en": "Slice Camera capture rate while moving (drops to 4Hz stationary, smooth UV pan between captures)"
+      },
+      "min": 4,
+      "max": 30
+    },
+    "DepthRadarLayering": {
+      "section": "depth_border",
+      "label": {
+        "zh-CN": "纵深雷达楼层高度分级",
+        "en": "Vertical Radar Floor Layering"
+      },
+      "description": {
+        "zh-CN": "纵深模式激活时，同层高亮、相邻上下层(>4m)变暗缩小、过远楼层(>16m)隐藏",
+        "en": "In depth mode, highlight same-floor entities, dim adjacent floors (>4m), hide far floors (>16m)"
+      }
+    },
+    "EnableArrowKeyAdjust": {
+      "section": "minimap_overlay",
+      "label": {
+        "zh-CN": "方向键微调缩放与大小",
+        "en": "Arrow Keys Adjust Zoom & Size"
+      },
+      "description": {
+        "zh-CN": "局内按 ↑/↓ 调节缩放，←/→ 调节小地图框尺寸",
+        "en": "Use Up/Down to adjust zoom and Left/Right to resize minimap in-game"
+      }
+    },
+    "MinimapZoomOutKey": {
+      "section": "minimap_overlay",
+      "label": {
+        "zh-CN": "小地图缩小快捷键",
+        "en": "Minimap Zoom Out Key"
+      },
+      "description": {
+        "zh-CN": "默认 LeftBracket ([)；填 None 可取消绑定，局内配置页支持按键录制",
+        "en": "Default LeftBracket ([); set None to unbind, or rebind in-game"
+      }
+    },
+    "MinimapZoomInKey": {
+      "section": "minimap_overlay",
+      "label": {
+        "zh-CN": "小地图放大快捷键",
+        "en": "Minimap Zoom In Key"
+      },
+      "description": {
+        "zh-CN": "默认 RightBracket (])；填 None 可取消绑定，局内配置页支持按键录制",
+        "en": "Default RightBracket (]); set None to unbind, or rebind in-game"
+      }
+    },
+    "MinimapToggleStyleKey": {
+      "section": "minimap_overlay",
+      "label": {
+        "zh-CN": "切换小地图样式快捷键",
+        "en": "Toggle Minimap Style Key"
+      },
+      "description": {
+        "zh-CN": "默认 Backslash (\\)，一键切换圆形/方形样式；填 None 可取消绑定",
+        "en": "Default Backslash (\\) to toggle Circle/Square style; set None to unbind"
+      }
+    },
+    "OptimizeWorldMapLayout": {
+      "section": "worldmap",
+      "label": {
+        "zh-CN": "铺满大地图视口（防竖条）",
+        "en": "Optimize World Map Viewport"
+      },
+      "description": {
+        "zh-CN": "解除原版 FitInParent 导致的竖条截断并保持真实宽高比，缩放上限提升至 10x",
+        "en": "Fill the map viewport without aspect distortion and raise zoom cap to 10x"
+      }
+    },
+    "WorldMapScrollWheelZoom": {
+      "section": "worldmap",
+      "label": {
+        "zh-CN": "允许大地图滚轮缩放",
+        "en": "World Map Mouse-Wheel Zoom"
+      },
+      "description": {
+        "zh-CN": "鼠标悬停在大地图区域时直接滚动滚轮缩放",
+        "en": "Scroll mouse wheel over the world map to zoom in/out"
+      }
+    },
+    "UnlockMapWithoutItem": {
+      "section": "worldmap",
+      "label": {
+        "zh-CN": "免 GPS / 海图直接看地图",
+        "en": "Unlock Map Without GPS/Chart"
+      },
+      "description": {
+        "zh-CN": "背包未携带 GPS 或海图时也允许直接查看卫星图与海图",
+        "en": "View Satellite and Chart maps even without carrying a GPS or Chart item"
+      }
+    },
+    "WorldMapShowWaypoints": {
+      "section": "worldmap",
+      "label": {
+        "zh-CN": "大地图显示路径点与死亡点",
+        "en": "Show Waypoints on World Map"
+      },
+      "description": {
+        "zh-CN": "在原版 M 键大地图上叠加显示自定义路径点与最近死亡点",
+        "en": "Overlay custom waypoints and latest death marker on the M-key world map"
+      }
+    },
+    "ShowZombies": {
+      "section": "radar_waypoints",
+      "label": {
+        "zh-CN": "雷达显示僵尸",
+        "en": "Show Zombies on Radar"
+      },
+      "description": {
+        "zh-CN": "在小地图与大地图上标记附近的僵尸（红点）",
+        "en": "Display nearby zombies as red dots on minimap and world map"
+      }
+    },
+    "ShowAnimals": {
+      "section": "radar_waypoints",
+      "label": {
+        "zh-CN": "雷达显示动物",
+        "en": "Show Animals on Radar"
+      },
+      "description": {
+        "zh-CN": "标记野生动物（温和绿点 / 攻击性黄点）",
+        "en": "Display animals (green for passive, yellow for hostile)"
+      }
+    },
+    "ShowVehicles": {
+      "section": "radar_waypoints",
+      "label": {
+        "zh-CN": "雷达显示载具",
+        "en": "Show Vehicles on Radar"
+      },
+      "description": {
+        "zh-CN": "标记未损坏载具位置（青色标记）",
+        "en": "Display intact vehicles as cyan markers"
+      }
+    },
+    "ShowPlayersAndNpcs": {
+      "section": "radar_waypoints",
+      "label": {
+        "zh-CN": "雷达显示玩家与 NPC",
+        "en": "Show Players & NPCs on Radar"
+      },
+      "description": {
+        "zh-CN": "标记其他玩家方向箭头与安全区 NPC 位置",
+        "en": "Display remote player arrows and NPC markers"
+      }
+    },
+    "ShowAirdrops": {
+      "section": "radar_waypoints",
+      "label": {
+        "zh-CN": "显示空投航线、飞机与落点信号",
+        "en": "Show Airdrop Flight Path & Crate Signal"
+      },
+      "description": {
+        "zh-CN": "空投触发时在大小地图标出飞机航线与实时位置，空投落下后以脉冲信号圈标记落点",
+        "en": "Display dropship flight path, live plane icon, and pulsing airdrop crate markers"
+      }
+    },
+    "RadarRangeMeters": {
+      "section": "radar_waypoints",
+      "label": {
+        "zh-CN": "小地图雷达范围 (米)",
+        "en": "Minimap Radar Range (m)"
+      },
+      "description": {
+        "zh-CN": "小地图实体扫描半径，默认 120 米",
+        "en": "Entity scan radius for minimap radar in meters (default 120)"
+      },
+      "min": 20,
+      "max": 500
+    },
+    "WorldMapRadarFullMap": {
+      "section": "radar_waypoints",
+      "label": {
+        "zh-CN": "大地图显示全图已加载实体",
+        "en": "Full-Map Radar on World Map"
+      },
+      "description": {
+        "zh-CN": "开启后大地图不受小地图雷达半径限制，显示全图已加载实体",
+        "en": "Show all loaded entities across the entire world map regardless of radar range"
+      }
+    },
+    "ShowWorldWaypointBeacons": {
+      "section": "radar_waypoints",
+      "label": {
+        "zh-CN": "世界内 3D 路径点距离标",
+        "en": "3D World Waypoint Beacons"
+      },
+      "description": {
+        "zh-CN": "在游戏 3D 画面中投影路径点与死亡点的方向及米数",
+        "en": "Project waypoint and death markers with live distance in 3D view"
+      }
+    },
+    "AutoRecordDeathPoint": {
+      "section": "radar_waypoints",
+      "label": {
+        "zh-CN": "死亡时自动记录最近死亡点",
+        "en": "Auto-Record Latest Death Point"
+      },
+      "description": {
+        "zh-CN": "角色死亡时自动在当前地图保存最新死亡位置，便于跑尸定位",
+        "en": "Automatically record your latest death coordinates per map"
+      }
+    }
+  }
+}

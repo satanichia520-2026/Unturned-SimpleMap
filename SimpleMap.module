@@ -1,0 +1,12 @@
+{
+  "IsEnabled": true,
+  "Name": "SimpleMap",
+  "Version": "1.1.0.0",
+  "Dependencies": [],
+  "Assemblies": [
+    {
+      "Path": "/SimpleMap.dll",
+      "Role": "Both_Optional"
+    }
+  ]
+}

@@ -1,0 +1,287 @@
+{
+  "title": {
+    "zh-CN": "SimpleMap 服务端策略配置",
+    "zh-TW": "SimpleMap 伺服器策略設定",
+    "en": "SimpleMap Server Policy"
+  },
+  "description": {
+    "zh-CN": "安装于服务端时生效：下发权威策略控制已装 SimpleMap 客户端的功能权限（默认采用偏保守防透视的 PVP_Fair 预设），并负责全图空投同步、服务器公共地标 POI 下发与授权安全传送。管理员可使用控制台/聊天指令 smap status | reload | preset <pvp|pve|hardcore|custom> | poi <list|add|del> 实时管理。",
+    "zh-TW": "安裝於伺服器時生效：下發權威策略控制已裝 SimpleMap 用戶端的功能權限（預設採用保守防透視的 PVP_Fair 預設），並負責全圖空投同步、伺服器公共地標 POI 下發與授權安全傳送。管理員可使用指令 smap status | reload | preset | poi 即時管理。",
+    "en": "Active on servers: enforces authoritative feature policies on SimpleMap clients (defaults to conservative anti-ESP PVP_Fair preset), syncs full-map airdrops & public server POIs, and validates teleport requests. Admins can run 'smap status | reload | preset <pvp|pve|hardcore|custom> | poi <list|add|del>'."
+  },
+  "sections": [
+    {
+      "id": "server_general",
+      "title": { "zh-CN": "服务端总控与预设", "zh-TW": "伺服器總控與預設", "en": "Server Control & Preset" }
+    },
+    {
+      "id": "display_worldmap",
+      "title": { "zh-CN": "小地图与大地图权限", "zh-TW": "小地圖與世界地圖權限", "en": "Minimap & World Map Policies" }
+    },
+    {
+      "id": "radar_policies",
+      "title": { "zh-CN": "实体雷达管控（仅 Custom 预设逐项生效）", "zh-TW": "實體雷達管控（僅 Custom 預設逐項生效）", "en": "Entity Radar Policies (Individual Overrides in Custom)" }
+    },
+    {
+      "id": "airdrop_depth",
+      "title": { "zh-CN": "空投同步与纵深地图限制", "zh-TW": "空投同步與縱深地圖限制", "en": "Airdrop Sync & Depth Map Limits" }
+    },
+    {
+      "id": "waypoints_teleport",
+      "title": { "zh-CN": "路径点与服务端授权传送", "zh-TW": "路徑點與伺服器授權傳送", "en": "Waypoints & Authoritative Teleport" }
+    }
+  ],
+  "fields": {
+    "Enabled": {
+      "section": "server_general",
+      "label": { "zh-CN": "启用服务端 SimpleMap 同步", "en": "Enable SimpleMap Server Authority" },
+      "description": { "zh-CN": "设为 false 时，已连接本服的 SimpleMap 客户端将静默除大地图修复外的全部功能", "en": "When false, connected SimpleMap clients silence all features except the World Map layout/zoom fix" }
+    },
+    "ApplyPolicyInSingleplayer": {
+      "section": "server_general",
+      "label": { "zh-CN": "单人模式也套用服务端策略", "en": "Apply Server Policy In Singleplayer" },
+      "description": { "zh-CN": "默认关闭（单人直接全功能可用）；开启后可在单人模式本地测试服务端策略与限制效果", "en": "Off by default for unrestricted singleplayer; enable to test server policies locally" }
+    },
+    "ServerScopeId": {
+      "section": "server_general",
+      "label": { "zh-CN": "服务器存档隔离标识 (留空自动)", "en": "Server Waypoint Scope ID (Auto If Empty)" },
+      "description": { "zh-CN": "用于隔离玩家在不同服务器保存的个人路径点目录；留空时自动采用 Provider.serverID", "en": "Isolates client personal waypoints per server; defaults to Provider.serverID when blank" }
+    },
+    "PolicyPreset": {
+      "section": "server_general",
+      "label": { "zh-CN": "策略预设方案", "en": "Policy Preset" },
+      "description": { "zh-CN": "默认 PVP_Fair（偏保守防透视）；设为 Custom 时下方的细粒度单项策略才会逐项生效", "en": "Defaults to conservative PVP_Fair; choose Custom to apply every individual rule below" },
+      "widget": "cycle",
+      "options": [
+        { "value": "PVP_Fair", "label": { "zh-CN": "PVP_Fair (默认·保守防透视)", "en": "PVP_Fair (Default Anti-ESP)" } },
+        { "value": "PVE_Coop", "label": { "zh-CN": "PVE_Coop (合作生存·全图空投/地标传送)", "en": "PVE_Coop (Co-op Full Airdrop / POI TP)" } },
+        { "value": "Hardcore", "label": { "zh-CN": "Hardcore (硬核拟真·仅大地图修复)", "en": "Hardcore (Minimal / World Map Fix)" } },
+        { "value": "Custom", "label": { "zh-CN": "Custom (完全自定义下方各项)", "en": "Custom (Use Individual Settings)" } }
+      ]
+    },
+    "MinimapPolicy": {
+      "section": "display_worldmap",
+      "label": { "zh-CN": "HUD 角落小地图策略", "en": "HUD Minimap Policy" },
+      "description": { "zh-CN": "控制客户端是否允许开启角落小地图（Custom 预设下生效）", "en": "Control whether clients can enable the HUD minimap" },
+      "widget": "cycle",
+      "options": [
+        { "value": "AllowClient", "label": { "zh-CN": "允许客户端自选", "en": "Allow Client" } },
+        { "value": "ForceOn", "label": { "zh-CN": "强制开启", "en": "Force On" } },
+        { "value": "ForceOff", "label": { "zh-CN": "强制禁用", "en": "Force Off" } }
+      ]
+    },
+    "WorldMapLayoutPolicy": {
+      "section": "display_worldmap",
+      "label": { "zh-CN": "大地图宽屏布局与滚轮缩放策略", "en": "World Map Layout & Scroll-Zoom Policy" },
+      "description": { "zh-CN": "控制客户端是否允许修复原版 M 键大地图窄竖条与启用滚轮缩放", "en": "Control whether clients can use the enhanced World Map viewport and scroll zoom" },
+      "widget": "cycle",
+      "options": [
+        { "value": "AllowClient", "label": { "zh-CN": "允许客户端自选", "en": "Allow Client" } },
+        { "value": "ForceOn", "label": { "zh-CN": "强制开启", "en": "Force On" } },
+        { "value": "ForceOff", "label": { "zh-CN": "强制禁用", "en": "Force Off" } }
+      ]
+    },
+    "UnlockMapPolicy": {
+      "section": "display_worldmap",
+      "label": { "zh-CN": "免 GPS / 海图查看地图策略", "en": "Unlock Map Without GPS/Chart Policy" },
+      "description": { "zh-CN": "RespectVanilla 严格遵守服务器原版海图/GPS 道具规则（小地图与大地图同步受控）", "en": "RespectVanilla enforces vanilla Chart/GPS item requirements on both Minimap and World Map" },
+      "widget": "cycle",
+      "options": [
+        { "value": "RespectVanilla", "label": { "zh-CN": "遵守原版道具规则 (防绕过)", "en": "Respect Vanilla Items" } },
+        { "value": "AllowClient", "label": { "zh-CN": "允许客户端自选免道具", "en": "Allow Client Unlock" } },
+        { "value": "ForceUnlock", "label": { "zh-CN": "全员免 GPS / 海图", "en": "Force Unlock For All" } }
+      ]
+    },
+    "PlayersRadarPolicy": {
+      "section": "radar_policies",
+      "label": { "zh-CN": "其他玩家雷达策略", "en": "Remote Players Radar Policy" },
+      "description": { "zh-CN": "GroupOnly 仅显示同组队友（防敌对玩家透视）；AllWithinCap 显示雷达上限内可见玩家", "en": "GroupOnly restricts player dots to groupmates; AllWithinCap shows non-culled players in cap" },
+      "widget": "cycle",
+      "options": [
+        { "value": "Off", "label": { "zh-CN": "完全禁用", "en": "Off" } },
+        { "value": "GroupOnly", "label": { "zh-CN": "仅同组队友 (PVP推荐)", "en": "Groupmates Only" } },
+        { "value": "AllWithinCap", "label": { "zh-CN": "范围内所有可见玩家 (PVE)", "en": "All Visible Within Cap" } },
+        { "value": "AdminOnly", "label": { "zh-CN": "仅管理员可见全员", "en": "Admins Only" } }
+      ]
+    },
+    "ShowNpcsPolicy": {
+      "section": "radar_policies",
+      "label": { "zh-CN": "安全区 NPC 标点策略", "en": "NPC Markers Policy" },
+      "description": { "zh-CN": "控制客户端是否允许在雷达上标记地图 NPC", "en": "Control whether clients can show map NPC markers" },
+      "widget": "cycle",
+      "options": [
+        { "value": "AllowClient", "label": { "zh-CN": "允许客户端自选", "en": "Allow Client" } },
+        { "value": "ForceOn", "label": { "zh-CN": "强制开启", "en": "Force On" } },
+        { "value": "ForceOff", "label": { "zh-CN": "强制禁用", "en": "Force Off" } }
+      ]
+    },
+    "ShowZombiesPolicy": {
+      "section": "radar_policies",
+      "label": { "zh-CN": "僵尸雷达策略", "en": "Zombie Radar Policy" },
+      "description": { "zh-CN": "PVP 保守模式默认禁用；PVE 合作服可设为 AllowClient", "en": "Forced off by default in PVP_Fair; set AllowClient for PVE servers" },
+      "widget": "cycle",
+      "options": [
+        { "value": "ForceOff", "label": { "zh-CN": "强制禁用", "en": "Force Off" } },
+        { "value": "AllowClient", "label": { "zh-CN": "允许客户端自选", "en": "Allow Client" } },
+        { "value": "ForceOn", "label": { "zh-CN": "强制开启", "en": "Force On" } }
+      ]
+    },
+    "ShowAnimalsPolicy": {
+      "section": "radar_policies",
+      "label": { "zh-CN": "动物雷达策略", "en": "Animal Radar Policy" },
+      "description": { "zh-CN": "控制客户端是否允许显示周围野生动物位置", "en": "Control whether clients can display wildlife on radar" },
+      "widget": "cycle",
+      "options": [
+        { "value": "ForceOff", "label": { "zh-CN": "强制禁用", "en": "Force Off" } },
+        { "value": "AllowClient", "label": { "zh-CN": "允许客户端自选", "en": "Allow Client" } },
+        { "value": "ForceOn", "label": { "zh-CN": "强制开启", "en": "Force On" } }
+      ]
+    },
+    "ShowVehiclesPolicy": {
+      "section": "radar_policies",
+      "label": { "zh-CN": "载具雷达策略", "en": "Vehicle Radar Policy" },
+      "description": { "zh-CN": "原版会向客户端下发全图载具，PVP 服强烈建议保持 ForceOff 防止藏车被找", "en": "Unturned replicates vehicles globally; keep ForceOff on PVP servers to protect hidden vehicles" },
+      "widget": "cycle",
+      "options": [
+        { "value": "ForceOff", "label": { "zh-CN": "强制禁用 (防搜车)", "en": "Force Off (Protect Hidden Vehicles)" } },
+        { "value": "AllowClient", "label": { "zh-CN": "允许客户端自选", "en": "Allow Client" } },
+        { "value": "ForceOn", "label": { "zh-CN": "强制开启", "en": "Force On" } }
+      ]
+    },
+    "WorldMapFullRadarPolicy": {
+      "section": "radar_policies",
+      "label": { "zh-CN": "世界地图全图实体雷达策略", "en": "World Map Full-Range Radar Policy" },
+      "description": { "zh-CN": "设为 ForceOff 时世界地图仅显示 MaxRadarRangeMeters 半径内的允许实体", "en": "When ForceOff, World Map radar is strictly capped to MaxRadarRangeMeters" },
+      "widget": "cycle",
+      "options": [
+        { "value": "ForceOff", "label": { "zh-CN": "强制禁用", "en": "Force Off" } },
+        { "value": "AllowClient", "label": { "zh-CN": "允许客户端自选", "en": "Allow Client" } },
+        { "value": "ForceOn", "label": { "zh-CN": "强制开启", "en": "Force On" } }
+      ]
+    },
+    "MaxRadarRangeMeters": {
+      "section": "radar_policies",
+      "label": { "zh-CN": "实体雷达最大半径上限 (m)", "en": "Max Radar Range Cap (m)" },
+      "description": { "zh-CN": "硬上限：客户端配置的雷达范围超过该值将被自动截断", "en": "Hard cap clamping client radar range" },
+      "min": 20,
+      "max": 500
+    },
+    "AirdropSyncPolicy": {
+      "section": "airdrop_depth",
+      "label": { "zh-CN": "空投权威同步级别", "en": "Authoritative Airdrop Sync Level" },
+      "description": { "zh-CN": "服务端全图追踪并同步空投（突破客户端 256m 落地箱盲区）；无活跃空投时 0 流量开销", "en": "Server tracks airdrops map-wide (solving the 256m client crate cull); 0 B/s when idle" },
+      "widget": "cycle",
+      "options": [
+        { "value": "Off", "label": { "zh-CN": "关闭空投标记", "en": "Off" } },
+        { "value": "PlaneOnly", "label": { "zh-CN": "仅同步飞机航线 (PVP推荐)", "en": "Plane & Flight Path Only" } },
+        { "value": "PlaneAndFalling", "label": { "zh-CN": "飞机 + 下落中空投", "en": "Plane + Falling Crate" } },
+        { "value": "FullWithLandedCrates", "label": { "zh-CN": "全流程（含全图已落地空投箱）", "en": "Full (Incl. All Landed Crates)" } }
+      ]
+    },
+    "AirdropSyncIntervalSeconds": {
+      "section": "airdrop_depth",
+      "label": { "zh-CN": "空投活跃期同步周期 (秒)", "en": "Active Airdrop Sync Interval (s)" },
+      "description": { "zh-CN": "仅在有活跃空投时按该间隔推送位置刷新；生成/落地/摧毁瞬时即时推送", "en": "Periodic refresh cadence while airdrops are active; state transitions push immediately" },
+      "min": 0.25,
+      "max": 5.0
+    },
+    "DepthMinimapPolicy": {
+      "section": "airdrop_depth",
+      "label": { "zh-CN": "小地图纵深视图策略", "en": "Minimap Depth View Policy" },
+      "description": { "zh-CN": "UndergroundOnly 仅允许进入地下/室内时自动切换，禁止地表常开透视", "en": "UndergroundOnly blocks outdoor always-on slicing while keeping cave/interior readability" },
+      "widget": "cycle",
+      "options": [
+        { "value": "Off", "label": { "zh-CN": "强制禁用", "en": "Off" } },
+        { "value": "UndergroundOnly", "label": { "zh-CN": "仅地下/室内自动触发 (防透视)", "en": "Underground / Indoor Only" } },
+        { "value": "AllowClient", "label": { "zh-CN": "允许客户端自选（含常开）", "en": "Allow Client (Incl. Always)" } }
+      ]
+    },
+    "DepthWorldMapPolicy": {
+      "section": "airdrop_depth",
+      "label": { "zh-CN": "大地图纵深视图标签策略", "en": "World Map Depth View Tab Policy" },
+      "description": { "zh-CN": "PVP 抄家服强烈建议保持 ForceOff，防止大范围高度切层透视他人基地内部结构", "en": "Recommended ForceOff on PVP servers to prevent multi-story base interior peeking" },
+      "widget": "cycle",
+      "options": [
+        { "value": "ForceOff", "label": { "zh-CN": "强制禁用 (防基地透视)", "en": "Force Off (Anti-Base-Peek)" } },
+        { "value": "AllowClient", "label": { "zh-CN": "允许客户端使用", "en": "Allow Client" } },
+        { "value": "ForceOn", "label": { "zh-CN": "允许开启", "en": "Allow On" } }
+      ]
+    },
+    "MaxDepthRangeMeters": {
+      "section": "airdrop_depth",
+      "label": { "zh-CN": "纵深绘制最大半径上限 (m)", "en": "Max Depth Render Range Cap (m)" },
+      "description": { "zh-CN": "限制小地图与世界地图纵深视图的最大扫描半径", "en": "Hard cap on minimap and world-map depth rendering radius" },
+      "min": 30,
+      "max": 400
+    },
+    "WaypointsPolicy": {
+      "section": "waypoints_teleport",
+      "label": { "zh-CN": "路径点与服务器地标策略", "en": "Waypoints & Server POIs Policy" },
+      "description": { "zh-CN": "控制客户端是否允许使用个人路径点与服务器公共地标 POI", "en": "Control whether clients can use personal waypoints and public server POIs" },
+      "widget": "cycle",
+      "options": [
+        { "value": "AllowClient", "label": { "zh-CN": "允许客户端使用", "en": "Allow Client" } },
+        { "value": "ForceOn", "label": { "zh-CN": "强制开启", "en": "Force On" } },
+        { "value": "ForceOff", "label": { "zh-CN": "强制禁用", "en": "Force Off" } }
+      ]
+    },
+    "DeathPointPolicy": {
+      "section": "waypoints_teleport",
+      "label": { "zh-CN": "死亡点记录与显示策略", "en": "Death Point Policy" },
+      "description": { "zh-CN": "硬核服可设为 ForceOff 禁止自动记录死亡坐标", "en": "Set ForceOff on hardcore servers to disable automatic death markers" },
+      "widget": "cycle",
+      "options": [
+        { "value": "AllowClient", "label": { "zh-CN": "允许客户端自选", "en": "Allow Client" } },
+        { "value": "ForceOn", "label": { "zh-CN": "强制开启", "en": "Force On" } },
+        { "value": "ForceOff", "label": { "zh-CN": "强制禁用", "en": "Force Off" } }
+      ]
+    },
+    "WorldBeaconsPolicy": {
+      "section": "waypoints_teleport",
+      "label": { "zh-CN": "世界 3D 路径点光柱/距离标策略", "en": "3D World Waypoint Beacons Policy" },
+      "description": { "zh-CN": "控制客户端是否允许在游戏 3D 视野内悬浮显示路径点距离标记", "en": "Control whether clients may project 3D waypoint distance markers in-world" },
+      "widget": "cycle",
+      "options": [
+        { "value": "AllowClient", "label": { "zh-CN": "允许客户端自选", "en": "Allow Client" } },
+        { "value": "ForceOn", "label": { "zh-CN": "强制开启", "en": "Force On" } },
+        { "value": "ForceOff", "label": { "zh-CN": "强制禁用", "en": "Force Off" } }
+      ]
+    },
+    "TeleportPolicy": {
+      "section": "waypoints_teleport",
+      "label": { "zh-CN": "服务端权威传送权限", "en": "Authoritative Teleport Policy" },
+      "description": { "zh-CN": "所有联机传送请求均由服务端强校验；ServerPoiOnly 仅允许传送至服主配置的可传送地标", "en": "All multiplayer teleports are server-validated; ServerPoiOnly restricts teleports to server-owned POI coordinates" },
+      "widget": "cycle",
+      "options": [
+        { "value": "Off", "label": { "zh-CN": "关闭传送 (PVP推荐)", "en": "Off" } },
+        { "value": "AdminOnly", "label": { "zh-CN": "仅管理员可传送", "en": "Admins Only" } },
+        { "value": "ServerPoiOnly", "label": { "zh-CN": "仅允许传送服务器公共地标 (PVE推荐)", "en": "Server POIs Only" } },
+        { "value": "AllWaypoints", "label": { "zh-CN": "允许传送所有路径点与地标", "en": "All Waypoints & POIs" } }
+      ]
+    },
+    "TeleportAdminBypass": {
+      "section": "waypoints_teleport",
+      "label": { "zh-CN": "管理员传送豁免权限/冷却", "en": "Admin Teleport Bypass" },
+      "description": { "zh-CN": "开启后服务器管理员可无视传送策略、冷却与战斗限制直接传送任意路径点", "en": "Allows server admins to bypass teleport policy, cooldown, and combat restrictions" }
+    },
+    "TeleportCooldownSeconds": {
+      "section": "waypoints_teleport",
+      "label": { "zh-CN": "普通玩家传送冷却时间 (秒)", "en": "Teleport Cooldown (s)" },
+      "description": { "zh-CN": "按 SteamID 独立计时的服务端传送冷却（0 为无冷却）", "en": "Per-player server-enforced teleport cooldown in seconds (0 = none)" },
+      "min": 0,
+      "max": 3600
+    },
+    "TeleportCombatBlockSeconds": {
+      "section": "waypoints_teleport",
+      "label": { "zh-CN": "受击/交火战斗禁止传送时长 (秒)", "en": "Combat Block Duration (s)" },
+      "description": { "zh-CN": "玩家受到伤害或攻击他人后该秒数内禁止传送（防交火逃跑）", "en": "Blocks teleportation for this many seconds after dealing or taking player damage" },
+      "min": 0,
+      "max": 300
+    },
+    "BlockTeleportInVehicle": {
+      "section": "waypoints_teleport",
+      "label": { "zh-CN": "禁止在载具内传送", "en": "Block Teleport Inside Vehicles" },
+      "description": { "zh-CN": "防止玩家坐在车内传送触发异常状态", "en": "Prevents teleporting while seated inside a vehicle" }
+    }
+  }
+}
